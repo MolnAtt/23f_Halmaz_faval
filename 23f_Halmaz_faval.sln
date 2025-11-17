@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "23f_Halmaz_faval", "23f_Halmaz_faval\23f_Halmaz_faval.csproj", "{AF3012B5-0BCE-4890-9B7F-F14F109A1E17}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AF3012B5-0BCE-4890-9B7F-F14F109A1E17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3012B5-0BCE-4890-9B7F-F14F109A1E17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3012B5-0BCE-4890-9B7F-F14F109A1E17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3012B5-0BCE-4890-9B7F-F14F109A1E17}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {652BE805-AA31-4355-A6F9-5F993CC3F014}
+	EndGlobalSection
+EndGlobal
