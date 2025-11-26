@@ -42,11 +42,30 @@ namespace _23f_Halmaz_faval
 
 			public void Remove(int elem)
 			{
-				if (Count>0)
+				if (this.Count >= 2 && elem == this.fa.gyökér)
+				{
+					if (this.fa.bal == null)
+					{
+						this.fa = this.fa.jobb;
+					}
+					else if (this.fa.jobb == null)
+					{
+						this.fa = this.fa.bal;
+					}
+				}
+				else if (Count >= 2)
 				{
 					bool voltilyen = this.fa.Remove(elem);
 					if (voltilyen)
 					{
+						Count--;
+					}
+				}
+				else if (Count == 1) 
+				{
+					if (elem == this.fa.gyökér)
+					{
+						this.fa = null;
 						Count--;
 					}
 				}
@@ -61,13 +80,19 @@ namespace _23f_Halmaz_faval
 
 				return "[ " + fa.ToString() + "]";
 			}
+			public string ToGraphviz()
+			{
+				if (this.fa == null)
+					return "";
+				return fa.ToGraphviz();
+			}
 
 			class Keresofa
 			{
-				int gyökér;
+				public int gyökér { get; private set; }
 				Keresofa szülő;
-				Keresofa bal;
-				Keresofa jobb;
+				public Keresofa bal { get; private set; }
+				public Keresofa jobb { get; private set; }
 
 				public Keresofa(int gyökér)
 				{
@@ -180,7 +205,14 @@ namespace _23f_Halmaz_faval
 					// 1. ha levelet törlünk ( nincs gyerek )
 					if (törlendő.bal == null && törlendő.jobb == null)
 					{
-						törlendő = null;
+						if (törlendő == törlendő.szülő.bal) // ez egy balgyerek
+						{
+							törlendő.szülő.bal = null;
+						}
+						else // egy egy jobbgyerek
+						{
+							törlendő.szülő.jobb = null;
+						}
 					}
 
 					// 2. ha olyat törlünk, ahol csak egy gyerek van
@@ -202,10 +234,9 @@ namespace _23f_Halmaz_faval
 					// 3. ha olyat törlünk, ahol két gyerek van.
 					else
 					{
-						Keresofa rákövetkező = törlendő.jobb.Rákövetkezője();
+						Keresofa rákövetkező = törlendő.Rákövetkezője();
 						törlendő.gyökér = rákövetkező.gyökér;
 						rákövetkező.Remove(rákövetkező.gyökér);
-						// óra végén írtuk! Teszteletlen!
 					}
 
 					return true;
@@ -231,8 +262,22 @@ namespace _23f_Halmaz_faval
 					return s;
 					/// [ 37  42 50  ] // 40 és 60 hiányzik.
 				}
-			}
 
+				public string ToGraphviz()
+				{
+					string s = "";
+
+					// ha van balgyerek...
+					if (bal != null)
+						s += $"{this.gyökér} -> {bal.gyökér};\n" + bal.ToGraphviz();
+
+					// ha van jobbgyerek...
+					if (jobb != null)
+						s += $"{this.gyökér} -> {jobb.gyökér};\n" + jobb.ToGraphviz();
+
+					return s;
+				}
+			}
 		}
 
 		static void Main(string[] args)
@@ -246,16 +291,56 @@ namespace _23f_Halmaz_faval
 			 Halmaz.Add(40);
 			 Halmaz.Add(50);
 			 */
-			h.Add(42);
-			h.Add(37);
-			h.Add(60);
-			h.Add(40);
-			h.Add(50);
-			h.Add(50);
-			h.Add(50);
+			h.Add(42); 
+			h.Add(37); 
+			h.Add(60); 
+			h.Add(10); 
+			h.Add(40); 
+			h.Add(12); 
+			h.Add(38);
+			h.Add(41);
+			h.Add(55);
+			h.Add(39);
+
+
 
 			Console.WriteLine(h);
+			Console.WriteLine(h.ToGraphviz());
 
+			// olyat szedünk ki, ami nincs
+			//h.Remove(11);
+			//Console.WriteLine(h);
+			//Console.WriteLine(h.ToGraphviz());
+
+			// levelet szedünk ki
+			//h.Remove(12);
+			//Console.WriteLine(h);
+			//Console.WriteLine(h.ToGraphviz());
+
+			// egygyerekes szülőt szedünk ki
+			//h.Remove(10);
+			//Console.WriteLine(h);
+			//Console.WriteLine(h.ToGraphviz());
+			//h.Remove(60);
+			//Console.WriteLine(h);
+			//Console.WriteLine(h.ToGraphviz());
+
+			// kétgyerekes szülőt szedünk ki
+			//h.Remove(37);
+			//Console.WriteLine(h);
+			//Console.WriteLine(h.ToGraphviz());
+
+
+			h.Remove(39); Console.WriteLine("Törölve");
+			h.Remove(42); Console.WriteLine("Törölve");
+			h.Remove(37); Console.WriteLine("Törölve");
+			h.Remove(38); Console.WriteLine("Törölve");
+			h.Remove(12); Console.WriteLine("Törölve");
+			h.Remove(60); Console.WriteLine("Törölve");
+			h.Remove(10); Console.WriteLine("Törölve");
+			h.Remove(40); Console.WriteLine("Törölve");
+			h.Remove(55); Console.WriteLine("Törölve");
+			h.Remove(41); Console.WriteLine("Törölve");
 
 		}
 	}
